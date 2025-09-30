@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Feliz 30 de septiembre Sebas 🎉</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    html, body {
+      min-height: 100vh;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      min-height: 100vh;
+      margin: 0;
+      padding: 0;
+      /* Fondo mitad azul claro, mitad blanco */
+      background: linear-gradient(to bottom, #3498db 0% 50%, #fff 50% 100%);
+      position: relative;
+      overflow-x: hidden;
+    }
+    /* Círculos azul oscuro alrededor */
+    .circle {
+      position: absolute;
+      border-radius: 50%;
+      background: #183153;
+      opacity: 0.32;
+      z-index: 0;
+      pointer-events: none;
+      animation: float 9s infinite alternate;
+    }
+    @keyframes float {
+      0% { transform: scale(1) translateY(0);}
+      100% { transform: scale(1.1) translateY(-20px);}
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      padding: 2rem 0 2rem 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    h1 {
+      color: #ffffff;
+      text-shadow: 2px 2px 8px #183153;
+      margin-bottom: 1rem;
+      background: rgba(24, 49, 83, 0.7);
+      border-radius: 1rem;
+      padding: 0.5rem 2rem;
+      font-size: 2rem;
+      letter-spacing: 1px;
+    }
+
+    .cars {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+      justify-content: center;
+      margin-top: 2rem;
+      z-index: 2;
+    }
+    .car-card {
+      background: rgba(255,255,255,0.85);
+      border-radius: 1.5rem;
+      box-shadow: 0 6px 28px rgba(24,49,83,0.14);
+      transition: transform 0.13s;
+      cursor: pointer;
+      overflow: hidden;
+      width: 240px;
+      max-width: 95vw;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      border: 3px solid #3498db;
+      position: relative;
+    }
+    .car-card:hover {
+      transform: scale(1.05) rotate(-1deg);
+      box-shadow: 0 8px 40px #18315333;
+      border-color: #183153;
+    }
+    .car-img {
+      width: 100%;
+      object-fit: cover;
+      aspect-ratio: 3/2;
+      background: #eee;
+    }
+    @media (max-width: 700px) {
+      .cars {
+        flex-direction: column;
+        gap: 1.5rem;
+      }
+    }
+    /* Modal styles */
+    .modal-bg {
+      display: none;
+      position: fixed;
+      z-index: 20;
+      left: 0; top: 0; width: 100vw; height: 100vh;
+      background: rgba(24,49,83,0.55);
+      justify-content: center;
+      align-items: center;
+      animation: fadeInBG 0.4s;
+    }
+    .modal-bg.active {
+      display: flex;
+    }
+    @keyframes fadeInBG {
+      from {opacity: 0;}
+      to {opacity: 1;}
+    }
+    .modal {
+      background: #fff;
+      border-radius: 2rem;
+      padding: 2rem 1.2rem 1.2rem 1.2rem;
+      box-shadow: 0 8px 48px #18315377;
+      max-width: 90vw;
+      max-height: 94vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      position: relative;
+      z-index: 21;
+      animation: popIn 0.4s;
+    }
+    @keyframes popIn {
+      from { transform: scale(0.7);}
+      to { transform: scale(1);}
+    }
+    .modal-img {
+      max-width: 330px;
+      width: 98vw;
+      border-radius: 1rem;
+      box-shadow: 0 2px 16px #3498db44;
+      margin-bottom: 1.3rem;
+    }
+    .modal-message {
+      font-size: 1.15rem;
+      color: #183153;
+      font-weight: bold;
+      text-align: center;
+      margin-bottom: 0.7rem;
+      white-space: pre-line;
+    }
+    .modal-close {
+      position: absolute;
+      right: 1.1rem;
+      top: 1.0rem;
+      font-size: 2rem;
+      color: #183153;
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-weight: bold;
+      z-index: 22;
+      transition: color 0.12s;
+    }
+    .modal-close:hover {
+      color: #e74c3c;
+    }
+    /* Confetti styles */
+    .confetti {
+      position: fixed;
+      left: 0; top: 0; width: 100vw; height: 100vh;
+      pointer-events: none;
+      z-index: 25;
+      overflow: hidden;
+    }
+  </style>
+</head>
+<body>
+  <!-- Dark blue circles for decoration -->
+  <div class="circle" style="width: 90px; height:90px; left: 10vw; top: 9vh;"></div>
+  <div class="circle" style="width: 120px; height:120px; right: 13vw; top: 18vh;"></div>
+  <div class="circle" style="width: 70px; height:70px; left: 55vw; top: 66vh;"></div>
+  <div class="circle" style="width: 110px; height:110px; right: 7vw; bottom: 10vh;"></div>
+  <div class="circle" style="width: 50px; height:50px; left: 20vw; bottom: 8vh;"></div>
+  <div class="circle" style="width: 65px; height:65px; right: 25vw; bottom: 17vh;"></div>
+
+  <div class="container">
+    <h1>🎉 ¡Feliz 30 de septiembre Sebas! 🎉</h1>
+    <div class="cars">
+      <!-- Car 1 -->
+      <div class="car-card" data-msg="Feliz 30 de septiembre Sebas" data-img="1">
+        <img class="car-img" src="https://cdn.jsdelivr.net/gh/chantalpico20-gif/Feliz30deseptiembre-@main/batmobile.jpg" alt="Batman & Robin Batmobile">
+      </div>
+      <!-- Car 2 -->
+      <div class="car-card" data-msg="Esta ingeniera te quiere mucho" data-img="2">
+        <img class="car-img" src="https://cdn.jsdelivr.net/gh/chantalpico20-gif/Feliz30deseptiembre-@main/skyline.jpg" alt="Nissan Skyline GT-R BNR34">
+      </div>
+      <!-- Car 3 - Rayo McQueen, mensaje especial -->
+      <div class="car-card" data-msg="este pq se que te gusta el rayo\nMcqueen" data-img="3">
+        <img class="car-img" src="https://cdn.jsdelivr.net/gh/chantalpico20-gif/Feliz30deseptiembre-@main/rayo.jpg" alt="Rayo McQueen">
+      </div>
+      <!-- Car 4 -->
+      <div class="car-card" data-msg="te mando un abrazo de panda" data-img="4">
+        <img class="car-img" src="https://cdn.jsdelivr.net/gh/chantalpico20-gif/Feliz30deseptiembre-@main/laferrari.jpg" alt="LaFerrari">
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal -->
+  <div id="modal-bg" class="modal-bg">
+    <div class="modal">
+      <button class="modal-close" id="modal-close" title="Cerrar">&times;</button>
+      <img class="modal-img" id="modal-img" src="" alt="Carro">
+      <div class="modal-message" id="modal-message"></div>
+    </div>
+    <canvas id="confetti" class="confetti"></canvas>
+  </div>
+
+  <!-- Confetti JS and main script -->
+  <script>
+    // Car images mapping (indexed by data-img)
+    const carImgs = {
+      "1": "https://cdn.jsdelivr.net/gh/chantalpico20-gif/Feliz30deseptiembre-@main/batmobile.jpg",
+      "2": "https://cdn.jsdelivr.net/gh/chantalpico20-gif/Feliz30deseptiembre-@main/skyline.jpg",
+      "3": "https://cdn.jsdelivr.net/gh/chantalpico20-gif/Feliz30deseptiembre-@main/rayo.jpg",
+      "4": "https://cdn.jsdelivr.net/gh/chantalpico20-gif/Feliz30deseptiembre-@main/laferrari.jpg"
+    };
+
+    // Show modal and confetti
+    function showModal(imgIdx, msg) {
+      document.getElementById('modal-img').src = carImgs[imgIdx];
+      document.getElementById('modal-message').textContent = msg;
+      document.getElementById('modal-bg').classList.add('active');
+      launchConfetti();
+    }
+    // Hide modal and confetti
+    function hideModal() {
+      document.getElementById('modal-bg').classList.remove('active');
+      stopConfetti();
+    }
+
+    document.querySelectorAll('.car-card').forEach(card => {
+      card.addEventListener('click', () => {
+        const msg = card.getAttribute('data-msg');
+        const imgIdx = card.getAttribute('data-img');
+        showModal(imgIdx, msg);
+      });
+    });
+
+    document.getElementById('modal-close').onclick = hideModal;
+    document.getElementById('modal-bg').onclick = function(e) {
+      if (e.target === this) hideModal();
+    };
+
+    // Confetti animation
+    // Adapted from https://codepen.io/linrock/pen/Amdhr
+    let confettiActive = false, confettiTimer;
+    const confettiColors = ["#3498db", "#e74c3c", "#f1c40f", "#2ecc71", "#9b59b6", "#e67e22"];
+    function randomRange(min, max) { return Math.random() * (max - min) + min; }
+    let confettiParticles = [];
+
+    function launchConfetti() {
+      const canvas = document.getElementById('confetti');
+      const ctx = canvas.getContext('2d');
+      resizeCanvas();
+
+      confettiParticles = [];
+      for (let i = 0; i < 80; i++) {
+        confettiParticles.push({
+          x: randomRange(0, canvas.width),
+          y: randomRange(-canvas.height, 0),
+          r: randomRange(6, 14),
+          d: randomRange(15, 35),
+          color: confettiColors[Math.floor(randomRange(0, confettiColors.length))],
+          tilt: randomRange(-8, 8),
+          tiltAngleIncremental: randomRange(0.07, 0.12),
+          tiltAngle: 0
+        });
+      }
+      confettiActive = true;
+      animateConfetti();
+      window.addEventListener('resize', resizeCanvas);
+    }
+
+    function animateConfetti() {
+      if (!confettiActive) return;
+      const canvas = document.getElementById('confetti');
+      const ctx = canvas.getContext('2d');
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      confettiParticles.forEach((p, i) => {
+        ctx.beginPath();
+        ctx.lineWidth = p.r;
+        ctx.strokeStyle = p.color;
+        ctx.moveTo(p.x + p.tilt + p.r/3, p.y);
+        ctx.lineTo(p.x + p.tilt, p.y + p.tilt + p.d/3);
+        ctx.stroke();
+      });
+      updateConfetti();
+      confettiTimer = requestAnimationFrame(animateConfetti);
+    }
+
+    function updateConfetti() {
+      const canvas = document.getElementById('confetti');
+      confettiParticles.forEach((p, i) => {
+        p.y += (Math.cos(i) + 3 + p.d / 7) * 0.7;
+        p.x += Math.sin(0.06 * i) * 2;
+        p.tiltAngle += p.tiltAngleIncremental;
+        p.tilt = Math.sin(p.tiltAngle) * 15;
+        if (p.y > canvas.height) {
+          p.x = randomRange(0, canvas.width);
+          p.y = -20;
+        }
+      });
+    }
+
+    function stopConfetti() {
+      confettiActive = false;
+      cancelAnimationFrame(confettiTimer);
+      const canvas = document.getElementById('confetti');
+      const ctx = canvas.getContext('2d');
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      window.removeEventListener('resize', resizeCanvas);
+    }
+    function resizeCanvas() {
+      const canvas = document.getElementById('confetti');
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+  </script>
+</body>
+</html>
